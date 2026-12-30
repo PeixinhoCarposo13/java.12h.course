@@ -4,12 +4,13 @@ Notes and exercises from my Java studies, organized by lesson.
 
 ## Lessons
 
-| Lesson | Topic | Source Code |
-| --- | --- | --- |
-| 1 | Console output and escape sequences | [Main.java](class1/myFirstProgram/src/Main.java) |
-| 2 | Variables and data types | [variables.java](class2/variables/src/variables.java) |
-| 3 | Swapping variable values | [switchVariables.java](class3/swithVariables/src/switchVariables.java) |
-| 4 | User input with `Scanner` | [userInput.java](class4/userInput/src/userInput.java) |
+| Lesson | Topic                               | Source Code                                                            |
+| ------ | ----------------------------------- | ---------------------------------------------------------------------- |
+| 1      | Console output and escape sequences | [Main.java](class1/myFirstProgram/src/Main.java)                       |
+| 2      | Variables and data types            | [variables.java](class2/variables/src/variables.java)                  |
+| 3      | Swapping variable values            | [switchVariables.java](class3/swithVariables/src/switchVariables.java) |
+| 4      | User input with `Scanner`           | [userInput.java](class4/userInput/src/userInput.java)                  |
+| 5      | Expressions and arithmetic operators | [expression.java](class5/expression/src/expression.java)              |
 
 ## About Java
 
@@ -18,26 +19,26 @@ Notes and exercises from my Java studies, organized by lesson.
 
 ## JDK, JRE and JVM
 
-| Acronym | Full Name | Description |
-| --- | --- | --- |
-| **JDK** | Java Development Kit | Tools for developing Java programs, including the compiler and runtime. |
-| **JRE** | Java Runtime Environment | The JVM and libraries needed to run Java programs. |
-| **JVM** | Java Virtual Machine | Executes Java bytecode. |
+| Acronym | Full Name                | Description                                                             |
+| ------- | ------------------------ | ----------------------------------------------------------------------- |
+| **JDK** | Java Development Kit     | Tools for developing Java programs, including the compiler and runtime. |
+| **JRE** | Java Runtime Environment | The JVM and libraries needed to run Java programs.                      |
+| **JVM** | Java Virtual Machine     | Executes Java bytecode.                                                 |
 
 ## Console Output
 
-| Method | Behavior |
-| --- | --- |
-| `System.out.print("")` | Prints text to the console and stays on the same line. |
+| Method                   | Behavior                                               |
+| ------------------------ | ------------------------------------------------------ |
+| `System.out.print("")`   | Prints text to the console and stays on the same line. |
 | `System.out.println("")` | Prints text to the console and moves to the next line. |
 
 ## Escape Sequences
 
-| Sequence | Behavior |
-| --- | --- |
-| `\n` | Newline character: moves the cursor to the next line. |
-| `\t` | Tab character: moves the cursor to the next tab stop. |
-| `\"` | Escapes double quotes, allowing them to be printed. |
+| Sequence | Behavior                                              |
+| -------- | ----------------------------------------------------- |
+| `\n`     | Newline character: moves the cursor to the next line. |
+| `\t`     | Tab character: moves the cursor to the next tab stop. |
+| `\"`     | Escapes double quotes, allowing them to be printed.   |
 
 ## IDE Shortcut
 
@@ -54,17 +55,17 @@ String name = "Alex";
 
 ## Data Types
 
-| Data Type | Size | Category | Values or Precision |
-| --- | --- | --- | --- |
-| `boolean` | Not specified | Primitive | `true` or `false` |
-| `byte` | 1 byte | Primitive | -128 to 127 |
-| `short` | 2 bytes | Primitive | -32,768 to 32,767 |
-| `int` | 4 bytes | Primitive | -2,147,483,648 to 2,147,483,647 |
-| `long` | 8 bytes | Primitive | -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807 |
-| `float` | 4 bytes | Primitive | Floating-point number with about 6–7 significant decimal digits |
-| `double` | 8 bytes | Primitive | Floating-point number with about 15–16 significant decimal digits |
-| `char` | 2 bytes | Primitive | A single UTF-16 code unit, such as `'A'` |
-| `String` | Varies | Reference | A sequence of characters, such as `"Hello World"` |
+| Data Type | Size          | Category  | Values or Precision                                               |
+| --------- | ------------- | --------- | ----------------------------------------------------------------- |
+| `boolean` | Not specified | Primitive | `true` or `false`                                                 |
+| `byte`    | 1 byte        | Primitive | -128 to 127                                                       |
+| `short`   | 2 bytes       | Primitive | -32,768 to 32,767                                                 |
+| `int`     | 4 bytes       | Primitive | -2,147,483,648 to 2,147,483,647                                   |
+| `long`    | 8 bytes       | Primitive | -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807           |
+| `float`   | 4 bytes       | Primitive | Floating-point number with about 6–7 significant decimal digits   |
+| `double`  | 8 bytes       | Primitive | Floating-point number with about 15–16 significant decimal digits |
+| `char`    | 2 bytes       | Primitive | A single UTF-16 code unit, such as `'A'`                          |
+| `String`  | Varies        | Reference | A sequence of characters, such as `"Hello World"`                 |
 
 The sizes above describe primitive values. Java does not specify a fixed storage size for `boolean`, and a `String` object's size depends on its contents and implementation.
 
@@ -118,12 +119,64 @@ System.out.println("You are " + age + " years old.");
 sc.close();
 ```
 
-| Method | Behavior |
-| --- | --- |
+| Method          | Behavior                                                            |
+| --------------- | ------------------------------------------------------------------- |
 | `sc.nextLine()` | Reads the rest of the current line and consumes the line separator. |
-| `sc.nextInt()` | Reads the next token as an integer. |
-| `sc.close()` | Closes the scanner and its input source. |
+| `sc.nextInt()`  | Reads the next token as an integer.                                 |
+| `sc.close()`    | Closes the scanner and its input source.                            |
 
 After `nextInt()`, the rest of the line, including the newline from pressing Enter, remains unread. If you want to read text from the next line with `nextLine()`, first call `sc.nextLine()` to consume that remainder. The example includes this step for practice, even though it does not read another line afterward.
 
 Close the scanner when input is no longer needed. Closing a scanner connected to `System.in` also closes `System.in`.
+
+## Expressions and Operators
+
+An arithmetic expression combines operands and operators to produce a value. Operands are the values or variables used in the calculation, and operators specify the operation to perform.
+
+In `friend + 1`, `friend` and `1` are the operands, and `+` is the operator.
+
+### Arithmetic Operators
+
+| Operator | Operation      | Example  | Result |
+| -------- | -------------- | -------- | ------ |
+| `+`      | Addition       | `10 + 1` | `11`   |
+| `-`      | Subtraction    | `10 - 1` | `9`    |
+| `*`      | Multiplication | `10 * 2` | `20`   |
+| `/`      | Division       | `10 / 2` | `5`    |
+| `%`      | Remainder      | `10 % 3` | `1`    |
+
+The `%` operator returns the remainder of a division. For example, dividing `10` by `3` leaves a remainder of `1`.
+
+Use `=` to assign the result of an expression to a variable:
+
+```java
+int friend = 10;
+friend = friend + 1; // friend now contains 11.
+```
+
+### Increment and Decrement
+
+Use `++` to increase a variable by `1` and `--` to decrease it by `1`:
+
+```java
+int friend = 10;
+
+friend++; // friend now contains 11.
+friend--; // friend now contains 10.
+```
+
+When used as standalone statements, `friend++` has the same effect as `friend = friend + 1`, and `friend--` has the same effect as `friend = friend - 1`.
+
+### Integer Division and Casting
+
+When both operands are integers, `/` performs integer division and discards the fractional part, truncating toward zero. For example, `5 / 2` produces `2`.
+
+Cast one operand to `double` before dividing to perform floating-point division:
+
+```java
+int whole = 5 / 2;              // 2
+double truncated = 5 / 2;       // 2.0
+double result = (double) 5 / 2; // 2.5
+```
+
+Assigning the result to a `double` does not change how the division is performed. The cast must happen before the division to preserve the fractional part.
