@@ -4,13 +4,14 @@ Notes and exercises from my Java studies, organized by lesson.
 
 ## Lessons
 
-| Lesson | Topic                               | Source Code                                                            |
-| ------ | ----------------------------------- | ---------------------------------------------------------------------- |
-| 1      | Console output and escape sequences | [Main.java](class1/myFirstProgram/src/Main.java)                       |
-| 2      | Variables and data types            | [variables.java](class2/variables/src/variables.java)                  |
-| 3      | Swapping variable values            | [switchVariables.java](class3/swithVariables/src/switchVariables.java) |
-| 4      | User input with `Scanner`           | [userInput.java](class4/userInput/src/userInput.java)                  |
-| 5      | Expressions and arithmetic operators | [expression.java](class5/expression/src/expression.java)              |
+| Lesson | Topic                                | Source Code                                                            |
+| ------ | ------------------------------------ | ---------------------------------------------------------------------- |
+| 1      | Console output and escape sequences  | [Main.java](class1/myFirstProgram/src/Main.java)                       |
+| 2      | Variables and data types             | [variables.java](class2/variables/src/variables.java)                  |
+| 3      | Swapping variable values             | [switchVariables.java](class3/swithVariables/src/switchVariables.java) |
+| 4      | User input with `Scanner`            | [userInput.java](class4/userInput/src/userInput.java)                  |
+| 5      | Expressions and arithmetic operators | [expression.java](class5/expression/src/expression.java)               |
+| 6      | GUI with `JOptionPane`               | [interactBox.java](class6/interactBox/src/interactBox.java)             |
 
 ## About Java
 
@@ -180,3 +181,43 @@ double result = (double) 5 / 2; // 2.5
 ```
 
 Assigning the result to a `double` does not change how the division is performed. The cast must happen before the division to preserve the fractional part.
+
+## GUI with JOptionPane
+
+A GUI (Graphical User Interface) lets users interact with visual elements such as windows, buttons, and dialog boxes.
+
+`JOptionPane` is a class from the `javax.swing` package that provides dialog boxes for reading input and displaying messages.
+
+Add the import at the top of the file:
+
+```java
+import javax.swing.JOptionPane;
+```
+
+Use the following methods inside the `main` method to ask for a name, age, and height:
+
+```java
+String name = JOptionPane.showInputDialog("Enter your name: ");
+JOptionPane.showMessageDialog(null, "Hello " + name + "!");
+
+int age = Integer.parseInt(JOptionPane.showInputDialog("Enter your age: "));
+JOptionPane.showMessageDialog(null, "You are " + age + " years old.");
+
+double height = Double.parseDouble(JOptionPane.showInputDialog("Enter your height in meters: "));
+JOptionPane.showMessageDialog(null, "You are " + height + " meters tall.");
+```
+
+| Method | Behavior |
+| --- | --- |
+| `JOptionPane.showInputDialog(message)` | Displays an input dialog and returns the entered text as a `String`, or `null` if canceled. |
+| `JOptionPane.showMessageDialog(null, message)` | Displays a message dialog. The first argument specifies the parent component; `null` means none is supplied. |
+| `Integer.parseInt(text)` | Converts a string containing a valid integer, such as `"25"`, to an `int`. |
+| `Double.parseDouble(text)` | Converts a string containing a valid floating-point number, such as `"1.75"`, to a `double`. |
+
+### Converting Text to Numbers
+
+`showInputDialog()` returns text even when the user types a number. Use `Integer.parseInt()` or `Double.parseDouble()` to turn that text into a numeric value.
+
+Parsing converts text into a number. The numeric cast from lesson 5, such as `(double) 5`, converts a value that is already numeric to another numeric type.
+
+Use a dot as the decimal separator when entering a height, such as `1.75`. The example assumes valid input; invalid numbers or canceled numeric input dialogs can cause errors during conversion.
