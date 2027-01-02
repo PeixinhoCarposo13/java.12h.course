@@ -4,14 +4,15 @@ Notes and exercises from my Java studies, organized by lesson.
 
 ## Lessons
 
-| Lesson | Topic                                | Source Code                                                            |
-| ------ | ------------------------------------ | ---------------------------------------------------------------------- |
-| 1      | Console output and escape sequences  | [Main.java](class1/myFirstProgram/src/Main.java)                       |
-| 2      | Variables and data types             | [variables.java](class2/variables/src/variables.java)                  |
-| 3      | Swapping variable values             | [switchVariables.java](class3/swithVariables/src/switchVariables.java) |
-| 4      | User input with `Scanner`            | [userInput.java](class4/userInput/src/userInput.java)                  |
-| 5      | Expressions and arithmetic operators | [expression.java](class5/expression/src/expression.java)               |
-| 6      | GUI with `JOptionPane`               | [interactBox.java](class6/interactBox/src/interactBox.java)             |
+| Lesson | Topic                                | Source Code                                                                                      |
+| ------ | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| 1      | Console output and escape sequences  | [Main.java](class1/myFirstProgram/src/Main.java)                                                 |
+| 2      | Variables and data types             | [variables.java](class2/variables/src/variables.java)                                            |
+| 3      | Swapping variable values             | [switchVariables.java](class3/swithVariables/src/switchVariables.java)                           |
+| 4      | User input with `Scanner`            | [userInput.java](class4/userInput/src/userInput.java)                                            |
+| 5      | Expressions and arithmetic operators | [expression.java](class5/expression/src/expression.java)                                         |
+| 6      | GUI with `JOptionPane`               | [interactBox.java](class6/interactBox/src/interactBox.java)                                      |
+| 7      | Math operations and hypotenuse       | [math.java](class7/math/src/math.java), [hypotenuse.java](class7/hypotenuse/src/hypotenuse.java) |
 
 ## About Java
 
@@ -207,12 +208,12 @@ double height = Double.parseDouble(JOptionPane.showInputDialog("Enter your heigh
 JOptionPane.showMessageDialog(null, "You are " + height + " meters tall.");
 ```
 
-| Method | Behavior |
-| --- | --- |
-| `JOptionPane.showInputDialog(message)` | Displays an input dialog and returns the entered text as a `String`, or `null` if canceled. |
+| Method                                         | Behavior                                                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `JOptionPane.showInputDialog(message)`         | Displays an input dialog and returns the entered text as a `String`, or `null` if canceled.                  |
 | `JOptionPane.showMessageDialog(null, message)` | Displays a message dialog. The first argument specifies the parent component; `null` means none is supplied. |
-| `Integer.parseInt(text)` | Converts a string containing a valid integer, such as `"25"`, to an `int`. |
-| `Double.parseDouble(text)` | Converts a string containing a valid floating-point number, such as `"1.75"`, to a `double`. |
+| `Integer.parseInt(text)`                       | Converts a string containing a valid integer, such as `"25"`, to an `int`.                                   |
+| `Double.parseDouble(text)`                     | Converts a string containing a valid floating-point number, such as `"1.75"`, to a `double`.                 |
 
 ### Converting Text to Numbers
 
@@ -221,3 +222,42 @@ JOptionPane.showMessageDialog(null, "You are " + height + " meters tall.");
 Parsing converts text into a number. The numeric cast from lesson 5, such as `(double) 5`, converts a value that is already numeric to another numeric type.
 
 Use a dot as the decimal separator when entering a height, such as `1.75`. The example assumes valid input; invalid numbers or canceled numeric input dialogs can cause errors during conversion.
+
+## Math Operations
+
+The `Math` class provides methods for common mathematical operations. It belongs to `java.lang`, which is imported automatically, so no explicit import is needed.
+
+The examples below use the same values as the lesson:
+
+```java
+double x = 3.14;
+double y = -10;
+```
+
+| Method         | Behavior                                                            | Example          | Result                |
+| -------------- | ------------------------------------------------------------------- | ---------------- | --------------------- |
+| `Math.max()`   | Returns the greater of two values.                                  | `Math.max(x, y)` | `3.14`                |
+| `Math.min()`   | Returns the smaller of two values.                                  | `Math.min(x, y)` | `-10.0`               |
+| `Math.abs()`   | Returns the absolute value.                                         | `Math.abs(y)`    | `10.0`                |
+| `Math.sqrt()`  | Returns the square root.                                            | `Math.sqrt(x)`   | Approximately `1.772` |
+| `Math.round()` | Rounds to the nearest integer; ties round toward positive infinity. | `Math.round(x)`  | `3`                   |
+| `Math.ceil()`  | Rounds up, toward positive infinity.                                | `Math.ceil(x)`   | `4.0`                 |
+| `Math.floor()` | Rounds down, toward negative infinity.                              | `Math.floor(x)`  | `3.0`                 |
+
+With a `double` argument, `Math.round()` returns a `long`. Both `Math.ceil()` and `Math.floor()` return a `double`, even when the result is a whole number.
+
+The lesson also calls `Math.sqrt(y)`. Since `y` is negative, the result is `NaN` (Not a Number): a negative number has no real square root.
+
+### Calculating the Hypotenuse
+
+For a right triangle with legs `a` and `b`, the Pythagorean theorem gives `c² = a² + b²`, where `c` is the hypotenuse. Use `Math.sqrt()` to calculate its length:
+
+```java
+double a = 3.0;
+double b = 4.0;
+double c = Math.sqrt(a * a + b * b);
+
+System.out.println("The length of the hypotenuse is: " + c); // 5.0
+```
+
+The lesson's interactive exercise reads both side lengths with `Scanner.nextDouble()`, calculates the hypotenuse, displays the result, and closes the scanner. Entering `3` and `4` produces a hypotenuse of `5.0`.
