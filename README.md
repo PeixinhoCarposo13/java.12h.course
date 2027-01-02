@@ -13,6 +13,11 @@ Notes and exercises from my Java studies, organized by lesson.
 | 5      | Expressions and arithmetic operators | [expression.java](class5/expression/src/expression.java)                                         |
 | 6      | GUI with `JOptionPane`               | [interactBox.java](class6/interactBox/src/interactBox.java)                                      |
 | 7      | Math operations and hypotenuse       | [math.java](class7/math/src/math.java), [hypotenuse.java](class7/hypotenuse/src/hypotenuse.java) |
+| 8      | Random values with `Random`          | [randomValues.java](class8/randomValues/src/randomValues.java)                                 |
+| 9      | `if`, `else if`, and `else`           | [ifElse.java](class9/ifElse/src/ifElse.java) |
+| 10     | `switch` statements                  | [switchStatement.java](class10/switchStatement/src/switchStatement.java) |
+| 11     | Logical operators                    | [logicalOperators.java](class11/logicalOperators/src/logicalOperators.java) |
+| 12     | `while` and `do-while` loops          | [whileLoop.java](class12/whileLoop/src/whileLoop.java) |
 
 ## About Java
 
@@ -261,3 +266,181 @@ System.out.println("The length of the hypotenuse is: " + c); // 5.0
 ```
 
 The lesson's interactive exercise reads both side lengths with `Scanner.nextDouble()`, calculates the hypotenuse, displays the result, and closes the scanner. Entering `3` and `4` produces a hypotenuse of `5.0`.
+
+## Random Values
+
+The `Random` class from the `java.util` package generates pseudorandom values, including integers, doubles, and booleans.
+
+Add the import at the top of the file:
+
+```java
+import java.util.Random;
+```
+
+Create a generator inside the `main` method and use it to generate values:
+
+```java
+Random rand = new Random();
+
+int x = rand.nextInt(10);
+int y = rand.nextInt(10) + 1;
+double z = rand.nextDouble();
+Boolean b = rand.nextBoolean();
+```
+
+| Expression | Result Type | Possible Values |
+| --- | --- | --- |
+| `rand.nextInt(10)` | `int` | Integers from `0` through `9`. |
+| `rand.nextInt(10) + 1` | `int` | Integers from `1` through `10`. |
+| `rand.nextDouble()` | `double` | Values greater than or equal to `0.0` and less than `1.0`. |
+| `rand.nextBoolean()` | `boolean` | `true` or `false`. |
+
+`nextInt(bound)` requires a positive bound and includes `0` while excluding the bound. Adding `1` to `nextInt(10)` shifts the range from `0–9` to `1–10`.
+
+`nextDouble()` includes `0.0` and excludes `1.0`. Generated values may repeat, and the output can vary between runs.
+
+`nextBoolean()` returns a primitive `boolean`. The lesson stores it in a `Boolean`, the corresponding wrapper class; Java performs this conversion automatically through autoboxing.
+
+## If Statements
+
+An `if` statement executes a block of code when its condition is `true`. In an `if` / `else if` / `else` chain, Java checks conditions from top to bottom and executes only the first matching branch.
+
+| Keyword | Behavior |
+| --- | --- |
+| `if` | Checks the first condition and executes its block if the condition is `true`. |
+| `else if` | Checks another condition if all previous conditions were `false`. |
+| `else` | Executes its block if none of the preceding conditions were `true`. |
+
+The age example uses `>=`, meaning "greater than or equal to." Check the highest age threshold first:
+
+```java
+int age = 12;
+
+if (age >= 60) {
+    System.out.println("You are a senior citizen.");
+} else if (age >= 18) {
+    System.out.println("You are an adult.");
+} else {
+    System.out.println("You are not an adult.");
+}
+```
+
+With `age = 12`, the `else` branch prints `You are not an adult.` An age of `18` matches the adult branch, and an age of `60` matches the senior branch.
+
+Order matters: checking `age >= 18` before `age >= 60` would prevent the senior branch from running, because every age of `60` or more also satisfies the first condition. The example above uses the corrected order for the lesson's age checks.
+
+## Switch Statements
+
+A `switch` statement selects a starting point based on the value of an expression. The lesson uses an integer to select a day of the week.
+
+| Keyword | Behavior |
+| --- | --- |
+| `switch` | Evaluates the value to compare against the case labels. |
+| `case` | Marks the code to execute when its value matches. |
+| `break` | Exits the switch after the selected case. |
+| `default` | Handles a value that does not match any case. |
+
+```java
+int day = 3;
+
+switch (day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+    case 2:
+        System.out.println("Tuesday");
+        break;
+    case 3:
+        System.out.println("Wednesday");
+        break;
+    case 4:
+        System.out.println("Thursday");
+        break;
+    case 5:
+        System.out.println("Friday");
+        break;
+    case 6:
+        System.out.println("Saturday");
+        break;
+    case 7:
+        System.out.println("Sunday");
+        break;
+    default:
+        System.out.println("Invalid day");
+}
+```
+
+With `day = 3`, the program prints `Wednesday`. Values outside `1–7` reach `default` and print `Invalid day`.
+
+In this colon-style switch, omitting a `break` allows execution to continue into the following cases, even if their labels do not match. This behavior is called fall-through.
+
+## Logical Operators
+
+Logical operators combine or negate boolean expressions, producing a `boolean` result.
+
+| Operator | Name | Behavior |
+| --- | --- | --- |
+| `&&` | AND | Returns `true` when both conditions are `true`. |
+| `\|\|` | OR | Returns `true` when at least one condition is `true`, including when both are `true`. |
+| `!` | NOT | Reverses a boolean value: `true` becomes `false`, and `false` becomes `true`. |
+
+```java
+int temperature = 22;
+int humidity = 80;
+
+if (temperature > 20 && humidity > 70) {
+    System.out.println("It's hot and humid.");
+}
+if (temperature > 20 || humidity > 70) {
+    System.out.println("It's either hot or humid.");
+}
+if (!(temperature < 20)) {
+    System.out.println("It's not cold.");
+}
+```
+
+All three conditions are `true` for these values. Each `if` is independent, so the program prints all three messages. The condition `!(temperature < 20)` is true when the temperature is greater than or equal to `20`.
+
+`&&` and `||` use short-circuit evaluation: `&&` checks its right-hand condition only when the left-hand condition is `true`, and `||` checks its right-hand condition only when the left-hand condition is `false`.
+
+## While and Do-While Loops
+
+A loop repeats a block of code while its condition remains `true`.
+
+| Loop | When the Condition Is Checked | Minimum Number of Executions |
+| --- | --- | --- |
+| `while` | Before each execution of the body. | Zero: the body is skipped if the condition starts as `false`. |
+| `do-while` | After each execution of the body. | One: the body runs before the first condition check. |
+
+### Counting with While
+
+```java
+int i = 1;
+
+while (i <= 10) {
+    System.out.println(i);
+    i++;
+}
+```
+
+The loop prints the numbers `1` through `10`, each on its own line. After the last increment, `i` becomes `11`, so `i <= 10` is `false` and the loop ends. Without `i++`, this example would keep printing `1` indefinitely.
+
+### Reading Input with Do-While
+
+Import `java.util.Scanner` at the top of the file, then place this code inside `main`:
+
+```java
+Scanner sc = new Scanner(System.in);
+String name;
+
+do {
+    System.out.println("What is your name?");
+    name = sc.nextLine();
+} while (name.isEmpty());
+
+System.out.println("Hello " + name);
+```
+
+The prompt appears at least once. Pressing Enter without typing a name produces an empty string, so `name.isEmpty()` is `true` and the loop asks again. Once the user enters a nonempty string, the loop ends and the greeting is printed.
+
+`isEmpty()` checks whether a string has zero characters; a string containing only spaces is nonempty. A `do-while` statement ends with a semicolon after its condition: `} while (name.isEmpty());`.
