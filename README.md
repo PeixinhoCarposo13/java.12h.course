@@ -18,6 +18,11 @@ Notes and exercises from my Java studies, organized by lesson.
 | 10     | `switch` statements                  | [switchStatement.java](class10/switchStatement/src/switchStatement.java) |
 | 11     | Logical operators                    | [logicalOperators.java](class11/logicalOperators/src/logicalOperators.java) |
 | 12     | `while` and `do-while` loops          | [whileLoop.java](class12/whileLoop/src/whileLoop.java) |
+| 13     | `for` loops                          | [forLoop.java](class13/forLoop/src/forLoop.java) |
+| 14     | Nested loops                         | [nestedLoop.java](class14/nestedLoop/src/nestedLoop.java) |
+| 15     | Arrays                               | [arraysJava.java](class15/arraysJava/src/arraysJava.java) |
+| 16     | Two-dimensional arrays               | [twoDArray.java](class16/2DArray/src/twoDArray.java) |
+| 17     | String methods                       | [stringMethods.java](class17/stringMethods/src/stringMethods.java) |
 
 ## About Java
 
@@ -444,3 +449,178 @@ System.out.println("Hello " + name);
 The prompt appears at least once. Pressing Enter without typing a name produces an empty string, so `name.isEmpty()` is `true` and the loop asks again. Once the user enters a nonempty string, the loop ends and the greeting is printed.
 
 `isEmpty()` checks whether a string has zero characters; a string containing only spaces is nonempty. A `do-while` statement ends with a semicolon after its condition: `} while (name.isEmpty());`.
+
+## For Loops
+
+A `for` loop groups initialization, a condition, and an update in one statement. It is useful for counting or repeating an operation a known number of times.
+
+```java
+for (int i = 1; i <= 10; i++) {
+    System.out.println(i);
+}
+```
+
+| Part | Example | When It Runs |
+| --- | --- | --- |
+| Initialization | `int i = 1` | Once, before the first condition check. |
+| Condition | `i <= 10` | Before each iteration; the body runs only if it is `true`. |
+| Update | `i++` | After each execution of the body. |
+
+The example prints `1` through `10`, each on its own line. After printing `10`, the update makes `i` equal to `11`, and the next condition check ends the loop. If the initial condition is `false`, the body does not run.
+
+## Nested Loops
+
+A nested loop is a loop inside another loop. In this example, the outer loop selects a row, and the inner loop visits each column in that row:
+
+```java
+int rows = 3;
+int columns = 3;
+
+for (int i = 0; i < rows; i++) {
+    for (int j = 0; j < columns; j++) {
+        System.out.print("(" + i + ", " + j + ") ");
+    }
+    System.out.println();
+}
+```
+
+Output:
+
+```text
+(0, 0) (0, 1) (0, 2)
+(1, 0) (1, 1) (1, 2)
+(2, 0) (2, 1) (2, 2)
+```
+
+The inner counter `j` starts again at `0` for every new row. With three rows and three columns, the inner body runs nine times. `print()` keeps the coordinates on the same line, and `println()` after the inner loop starts the next row.
+
+## Arrays
+
+An array stores a fixed number of elements of one declared type. Each element is accessed by an index, starting at `0` and ending at `length - 1`.
+
+### Creating and Filling an Array
+
+```java
+int[] numbers = new int[5];
+
+for (int i = 0; i < numbers.length; i++) {
+    numbers[i] = i;
+}
+
+for (int i = 0; i < numbers.length; i++) {
+    System.out.println(numbers[i]);
+}
+```
+
+`new int[5]` creates five elements initially set to `0`. The first loop assigns the values `0` through `4`, and the second loop prints them, each on its own line.
+
+| Expression | Meaning |
+| --- | --- |
+| `numbers.length` | The number of elements: `5`. |
+| `numbers[0]` | The first element. |
+| `numbers[4]` | The last element in this array. |
+| `numbers[i] = i` | Assigns the value of `i` to the element at index `i`. |
+
+Array `length` is a field, so it has no parentheses. Use `i < numbers.length` when visiting the elements: index `numbers.length` is outside the array and would cause an `ArrayIndexOutOfBoundsException`.
+
+### Initializing a String Array
+
+Use an array initializer when the values are already known:
+
+```java
+String[] names = { "Bob", "John", "Steve", "Mary" };
+
+for (int i = 0; i < names.length; i++) {
+    System.out.println(names[i]);
+}
+```
+
+This array has four elements, with indexes `0` through `3`. The loop prints `Bob`, `John`, `Steve`, and `Mary`, each on its own line.
+
+## Two-Dimensional Arrays
+
+A two-dimensional array is an array of arrays. The lesson uses it to store values in rows and columns, accessed with `array[row][column]`.
+
+```java
+int[][] numbers = new int[3][3];
+int n = 0;
+
+for (int i = 0; i < numbers.length; i++) {
+    for (int j = 0; j < numbers[i].length; j++) {
+        numbers[i][j] = n;
+        n++;
+        System.out.print(numbers[i][j] + " ");
+    }
+    System.out.println();
+}
+```
+
+| Expression | Meaning |
+| --- | --- |
+| `new int[3][3]` | Creates three rows, each containing three integers initially set to `0`. |
+| `numbers.length` | The number of rows: `3`. |
+| `numbers[i].length` | The number of elements in row `i`: `3` in this example. |
+| `numbers[i][j]` | The element at row `i` and column `j`, using indexes that start at `0`. |
+
+The counter `n` increases across all rows, filling the array with `0` through `8`. The output is:
+
+```text
+0 1 2
+3 4 5
+6 7 8
+```
+
+### Initializing a Two-Dimensional String Array
+
+Each inner pair of braces defines a row:
+
+```java
+String[][] names = {
+    { "Bob", "John", "Steve" },
+    { "Mary", "Sally", "Sue" },
+    { "Tom", "Jerry", "Spike" }
+};
+
+for (int i = 0; i < names.length; i++) {
+    for (int j = 0; j < names[i].length; j++) {
+        System.out.print(names[i][j] + " ");
+    }
+    System.out.println();
+}
+```
+
+Output:
+
+```text
+Bob John Steve
+Mary Sally Sue
+Tom Jerry Spike
+```
+
+Each row is itself an array, so the inner loop uses `names[i].length` to visit the columns of the current row. The `println()` after the inner loop separates the printed rows.
+
+## String Methods
+
+`String` provides methods for comparing, inspecting, and transforming text. The examples below use the same strings as the lesson:
+
+```java
+String name = "Henry";
+String name2 = "     Henry     ";
+```
+
+| Expression | Return Type | Behavior | Result |
+| --- | --- | --- | --- |
+| `name.equals("Henry")` | `boolean` | Compares string contents, including letter case. | `true` |
+| `name.equalsIgnoreCase("henry")` | `boolean` | Compares string contents while ignoring letter case. | `true` |
+| `name.length()` | `int` | Counts UTF-16 code units; each letter in this example uses one. | `5` |
+| `name.charAt(0)` | `char` | Returns the UTF-16 code unit at the given index. | `'H'` |
+| `name.indexOf("e")` | `int` | Finds the index of the first occurrence of the given text. | `1` |
+| `name.isEmpty()` | `boolean` | Checks whether the string has length `0`. | `false` |
+| `name.toUpperCase()` | `String` | Returns the text in uppercase. | `"HENRY"` |
+| `name.toLowerCase()` | `String` | Returns the text in lowercase. | `"henry"` |
+| `name2.trim()` | `String` | Removes leading and trailing spaces and other characters up to U+0020. | `"Henry"` |
+| `name.replace("H", "J")` | `String` | Replaces every occurrence of the given literal text. | `"Jenry"` |
+
+String indexes start at `0`. A valid `charAt()` index is less than `length()`, and `indexOf()` returns `-1` when the requested text is not found. Arrays use the field `.length`, while strings use the method `.length()`.
+
+Strings are immutable: methods such as `toUpperCase()`, `trim()`, and `replace()` return a result without changing the original string. Store the returned value in a variable to use the transformed text, as the lesson does with `result7` through `result10`.
